@@ -13,7 +13,9 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-
+import AddConsultation from "./pages/AddConsultation";
+import ConsultationDetails from "./pages/ConsultationDetails";
+import Consultations from "./pages/Consultations";
 const App = () => {
   return (
     <div className="mx-4  sm:mx-[10%]">
@@ -30,6 +32,12 @@ const App = () => {
         <Route path="/my-profile" element={<MyProfile />} />
         <Route path="/my-appointments" element={<MyAppointments />} />
         <Route path="/appointment/:docId" element={<Appointment />} />
+        <Route path="/add-consultation" element={<AddConsultation />} />
+        <Route
+          path="/consultation/:consultationId"
+          element={<ConsultationDetails />}
+        />
+        <Route path="/consultations" element={<Consultations />} />
       </Routes>
       <Footer />
     </div>
