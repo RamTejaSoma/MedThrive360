@@ -6,7 +6,7 @@
 import adminRouter from './routes/adminRoute.js'
 import doctorRouter from './routes/doctorroute.js'
 import userRouter from './routes/userRoute.js'
-
+import consultationRouter from "./routes/consultationRoute.js";
 
  //app config
  const app=express()
@@ -26,6 +26,8 @@ import userRouter from './routes/userRoute.js'
  //localhost:4000/api/doctor/...
  app.use('/api/user',userRouter)
  //localhost:4000/api/user/...
+ app.use("/api/consultations", consultationRouter);
+//localhost:4000/api/consultations/...
 app.get('/',(req,res)=>{
     res.send('API WORKING')
 })

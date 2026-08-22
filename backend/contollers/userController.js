@@ -6,6 +6,7 @@ import { v2 as cloudinary } from "cloudinary";
 import doctorModel from "../models/doctorModel.js";
 import appointmentModel from "../models/appointmentModel.js";
 import razorpay from "razorpay";
+import consultationModel from "../models/consultationModel.js";
 
 //API to register user
 
@@ -180,16 +181,53 @@ const bookAppointment = async (req, res) => {
 
 // API to get user appointments
 
-const listAppointments = async (req, res) => {
-  try {
-    const { userId } = req;
-    const appointments = await appointmentModel.find({ userId });
+// const listAppointments = async (req, res) => {
+//   try {
+//     const { userId } = req;
+//     const appointments = await appointmentModel.find({ userId });
 
-    res.json({ success: true, appointments });
-  } catch (error) {
-    console.log(error);
-    res.json({ success: false, message: error.message });
-  }
+//     res.json({ success: true, appointments });
+//   } catch (error) {
+//     console.log(error);
+//     res.json({ success: false, message: error.message });
+//   }
+// };
+
+const listAppointments = async (req, res) => {
+    try {
+        const { userId } = req;
+
+        const appointments = await appointmentModel.find({ userId });
+
+        const appointmentsWithConsultation = await Promise.all(
+            appointments.map(async (appointment) => {
+
+                const consultation = await consultationModel.findOne({
+                    appointmentId: appointment._id.toString(),
+                    userId
+                });
+
+                return {
+                    ...appointment.toObject(),
+                    hasConsultation: !!consultation,
+                    consultationId: consultation ? consultation._id : null
+                };
+            })
+        );
+
+        res.json({
+            success: true,
+            appointments: appointmentsWithConsultation
+        });
+
+    } catch (error) {
+        console.log(error);
+
+        res.json({
+            success: false,
+            message: error.message
+        });
+    }
 };
 
 //API to cancel appointment
