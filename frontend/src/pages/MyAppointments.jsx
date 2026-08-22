@@ -4,12 +4,12 @@ import { useState } from "react";
 import { useEffect } from "react";
 import { toast } from "react-toastify";
 import axios from "axios";
-import {useNavigate} from 'react-router-dom'
+import { useNavigate } from "react-router-dom";
 
 const MyAppointments = () => {
   const { backendUrl, token, getDoctorsData } = useContext(AppContext);
   const [appointments, setAppointments] = useState([]);
-  const navigate=useNavigate()
+  const navigate = useNavigate();
 
   const months = [
     "",
@@ -41,7 +41,7 @@ const MyAppointments = () => {
       });
       if (data.success) {
         setAppointments(data.appointments.reverse());
-        console.log(data.appointments);
+        // console.log(data.appointments);
       }
     } catch (error) {
       console.log(error);
@@ -54,7 +54,7 @@ const MyAppointments = () => {
       const { data } = await axios.post(
         backendUrl + "/api/user/cancel-appointment",
         { appointmentId },
-        { headers: { token } }
+        { headers: { token } },
       );
       if (data.success) {
         toast.success(data.message);
@@ -83,16 +83,16 @@ const MyAppointments = () => {
           const { data } = await axios.post(
             backendUrl + "/api/user/verify-razorpay",
             response,
-            { headers: { token } }
+            { headers: { token } },
           );
           if (data.success) {
-             getUserAppointments();
+            getUserAppointments();
             toast.success(data.message);
-           navigate('/my-appointments')
+            navigate("/my-appointments");
           }
         } catch (error) {
           console.log(error);
-      toast.error(error.message);
+          toast.error(error.message);
         }
       },
     };
@@ -106,7 +106,7 @@ const MyAppointments = () => {
       const { data } = await axios.post(
         backendUrl + "/api/user/payment-razorpay",
         { appointmentId },
-        { headers: { token } }
+        { headers: { token } },
       );
 
       if (data.success) {
@@ -127,6 +127,7 @@ const MyAppointments = () => {
       </p>
       <div>
         {appointments.map((item, index) => (
+          
           <div
             className="grid grid-col-[1fr_2fr] gap-4 sm:flex sm:gap-6 py-2 border-b"
             key={index}
@@ -153,13 +154,12 @@ const MyAppointments = () => {
             </div>
             <div></div>
             <div className="flex flex-col gap-2 justify-end">
-              {!item.cancelled&&item.payment&&!item.isCompleted && <button
-                  
-                  className="text-sm text-stone-500 text-center sm:min-w-48 py-2 border rounded bg-indigo-50"
-                >
+              {!item.cancelled && item.payment && !item.isCompleted && (
+                <button className="text-sm text-stone-500 text-center sm:min-w-48 py-2 border rounded bg-indigo-50">
                   Paid
-                </button>}
-              {!item.cancelled&&!item.payment &&!item.isCompleted && (
+                </button>
+              )}
+              {!item.cancelled && !item.payment && !item.isCompleted && (
                 <button
                   onClick={() => appointmentrazorpay(item._id)}
                   className="text-sm text-stone-500 text-center sm:min-w-48 py-2 border rounded hover:bg-primary hover:text-white transition-all duration-300"
@@ -167,7 +167,7 @@ const MyAppointments = () => {
                   Pay Online
                 </button>
               )}
-              {!item.cancelled &&!item.isCompleted && (
+              {!item.cancelled && !item.isCompleted && (
                 <button
                   onClick={() => cancelAppointment(item._id)}
                   className="text-sm text-stone-500 text-center sm:min-w-48 py-2 border rounded hover:bg-red-600 hover:text-white transition-all duration-300"
@@ -175,16 +175,46 @@ const MyAppointments = () => {
                   Cancel Appointment
                 </button>
               )}
-              {item.cancelled &&!item.isCompleted && (
+              {item.cancelled && !item.isCompleted && (
                 <button className="sm:min-w-48 py-2 border rounded border-red-500 text-red-500">
                   Appointment Cancelled
                 </button>
               )}
-              {
-                item.isCompleted&& <button className="sm:min-w-48 py-2 border border-green-500 rounded text-green-500">
-                  Completed
-                </button>
-              }
+              {item.isCompleted && (
+                <>
+                  <button className="sm:min-w-48 py-2 border border-green-500 rounded text-green-500">
+                    Completed
+                  </button>
+
+                  {!item.hasConsultation && (
+                    <button
+                      onClick={() =>
+                        navigate("/add-consultation", {
+                          state: {
+                            appointmentId: item._id,
+                            doctorName: item.docData.name,
+                            department: item.docData.speciality,
+                            slotDate: item.slotDate,
+                            slotTime: item.slotTime,
+                          },
+                        })
+                      }
+                      className="sm:min-w-48 py-2 border rounded hover:bg-primary hover:text-white transition-all duration-300"
+                    >
+                      Add Consultation Details
+                    </button>
+                  )}
+
+                  {item.hasConsultation && (
+                    <button
+                      onClick={() =>navigate(`/consultation/${item.consultationId}`)}
+                      className="sm:min-w-48 py-2 border rounded hover:bg-primary hover:text-white transition-all duration-300"
+                    >
+                      View Consultation Details
+                    </button>
+                  )}
+                </>
+              )}
             </div>
           </div>
         ))}

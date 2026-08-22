@@ -31,7 +31,9 @@ const Navbar = () => {
           <p
             className="border px-2 py-1 rounded-full border-primary text-gray-600 
                  cursor-pointer hover:bg-primary hover:text-white  transition"
-            onClick={() => window.open(import.meta.env.VITE_ADMIN_URL, "_blank")}
+            onClick={() =>
+              window.open(import.meta.env.VITE_ADMIN_URL, "_blank")
+            }
           >
             Admin <span className="text-lg">&rarr;</span>
           </p>
@@ -59,8 +61,8 @@ const Navbar = () => {
           <li className="py-1 ">About</li>
           <hr className="border-none outline-none h-0.5 bg-primary w-3/5 m-auto hidden" />
         </NavLink>
-        <NavLink to="contact">
-          <li className="py-1 ">Contact Us</li>
+        <NavLink to="/consultations">
+          <li className="py-1">Consultations</li>
           <hr className="border-none outline-none h-0.5 bg-primary w-3/5 m-auto hidden" />
         </NavLink>
       </ul>
@@ -129,8 +131,8 @@ const Navbar = () => {
             <NavLink onClick={() => setShowMenu(false)} to="/about">
               <p className="px-4 py-3 rounded inline-block">About</p>
             </NavLink>
-            <NavLink onClick={() => setShowMenu(false)} to="/contact">
-              <p className="px-4 py-3 rounded inline-block">Contact Us</p>
+            <NavLink onClick={() => setShowMenu(false)} to="/consultations">
+              <p className="px-4 py-3 rounded inline-block">Consultations</p>
             </NavLink>
           </ul>
         </div>
